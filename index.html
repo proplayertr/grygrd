@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metal Gear Solid - Tactical Espionage Action</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            overflow-x: hidden;
+        }
+        
+        .radar-sweep {
+            animation: radar 4s linear infinite;
+        }
+        
+        @keyframes radar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .glitch {
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-2px); }
+            40% { transform: translateX(2px); }
+            60% { transform: translateX(-1px); }
+            80% { transform: translateX(1px); }
+        }
+        
+        .terminal-text {
+            color: #00ff41;
+            text-shadow: 0 0 10px #00ff41;
+        }
+        
+        .stealth-mode {
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+        
+        .stealth-mode:hover {
+            opacity: 1;
+        }
+        
+        .codec-screen {
+            background: radial-gradient(circle, #001122 0%, #000000 70%);
+            border: 2px solid #00ff41;
+            box-shadow: 0 0 20px #00ff41;
+        }
+        
+        .mission-brief {
+            background: linear-gradient(45deg, #1a1a2e, #16213e);
+            border-left: 4px solid #ff6b35;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+    <!-- Header with Radar -->
+    <header class="relative bg-black bg-opacity-80 p-4 border-b-2 border-green-400">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <!-- Radar Display -->
+                <div class="relative w-16 h-16 bg-green-900 rounded-full border-2 border-green-400 flex items-center justify-center">
+                    <div class="radar-sweep w-8 h-0.5 bg-green-400 absolute origin-left"></div>
+                    <div class="w-2 h-2 bg-red-500 rounded-full absolute top-3 right-4 animate-pulse"></div>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold terminal-text glitch">METAL GEAR SOLID</h1>
+                    <p class="text-sm text-green-300">TACTICAL ESPIONAGE ACTION</p>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="hidden md:flex space-x-6">
+                <button onclick="showSection('missions')" class="stealth-mode hover:text-green-400 transition-colors">MISSIONS</button>
+                <button onclick="showSection('codec')" class="stealth-mode hover:text-green-400 transition-colors">CODEC</button>
+                <button onclick="showSection('weapons')" class="stealth-mode hover:text-green-400 transition-colors">WEAPONS</button>
+                <button onclick="showSection('intel')" class="stealth-mode hover:text-green-400 transition-colors">INTEL</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-6">
+        <!-- Hero Section -->
+        <section id="hero" class="text-center py-12 mb-12">
+            <div class="codec-screen p-8 rounded-lg max-w-4xl mx-auto">
+                <h2 class="text-4xl font-black mb-4 terminal-text">INFILTRATION PROTOCOL ACTIVE</h2>
+                <p class="text-xl mb-6 text-green-300">A legendary soldier must infiltrate enemy territory and prevent nuclear catastrophe</p>
+                <div class="flex justify-center space-x-4">
+                    <button onclick="startMission()" class="bg-red-600 hover:bg-red-700 px-6 py-3 rounded font-bold transition-colors">
+                        START MISSION
+                    </button>
+                    <button onclick="showBriefing()" class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded font-bold transition-colors">
+                        MISSION BRIEFING
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Missions Section -->
+        <section id="missions" class="hidden mb-12">
+            <h3 class="text-3xl font-bold mb-6 terminal-text">ACTIVE MISSIONS</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="mission-brief p-6 rounded-lg">
+                    <h4 class="text-xl font-bold mb-3 text-orange-400">SHADOW MOSES INCIDENT</h4>
+                    <p class="mb-4">Infiltrate the nuclear weapons facility and neutralize the terrorist threat.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-green-400">DIFFICULTY: ★★★★☆</span>
+                        <button onclick="selectMission('shadow')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm">SELECT</button>
+                    </div>
+                </div>
+                <div class="mission-brief p-6 rounded-lg">
+                    <h4 class="text-xl font-bold mb-3 text-orange-400">TANKER INCIDENT</h4>
+                    <p class="mb-4">Investigate the mysterious tanker and uncover the truth behind Metal Gear RAY.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-green-400">DIFFICULTY: ★★★☆☆</span>
+                        <button onclick="selectMission('tanker')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm">SELECT</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Codec Section -->
+        <section id="codec" class="hidden mb-12">
+            <h3 class="text-3xl font-bold mb-6 terminal-text">CODEC COMMUNICATIONS</h3>
+            <div class="codec-screen p-6 rounded-lg">
+                <div class="flex items-start space-x-4 mb-4">
+                    <div class="w-16 h-16 bg-gray-700 rounded border-2 border-green-400 flex items-center justify-center">
+                        <span class="text-green-400 font-bold">COL</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-green-400">Colonel Campbell</h4>
+                        <p class="text-sm text-gray-300">Frequency: 140.85</p>
+                    </div>
+                </div>
+                <div id="codecMessage" class="bg-black bg-opacity-50 p-4 rounded mb-4">
+                    <p class="terminal-text">Snake, this is Colonel Campbell. Your mission is to infiltrate the enemy base and gather intelligence. Stay alert and remember your training.</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="codecReply('roger')" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm">ROGER</button>
+                    <button onclick="codecReply('question')" class="bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded text-sm">ASK QUESTION</button>
+                    <button onclick="codecReply('end')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm">END CALL</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weapons Section -->
+        <section id="weapons" class="hidden mb-12">
+            <h3 class="text-3xl font-bold mb-6 terminal-text">WEAPON INVENTORY</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-600">
+                    <h4 class="text-lg font-bold mb-2 text-blue-400">SOCOM PISTOL</h4>
+                    <div class="mb-4">
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1">Condition: 85%</p>
+                    </div>
+                    <p class="text-sm mb-3">Standard issue suppressed pistol. Effective for stealth operations.</p>
+                    <button onclick="equipWeapon('socom')" class="w-full bg-green-600 hover:bg-green-700 py-2 rounded text-sm">EQUIP</button>
+                </div>
+                
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-600">
+                    <h4 class="text-lg font-bold mb-2 text-blue-400">STUN GRENADE</h4>
+                    <div class="mb-4">
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-yellow-600 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1">Quantity: 3</p>
+                    </div>
+                    <p class="text-sm mb-3">Non-lethal explosive device for crowd control.</p>
+                    <button onclick="equipWeapon('stun')" class="w-full bg-green-600 hover:bg-green-700 py-2 rounded text-sm">EQUIP</button>
+                </div>
+                
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-600">
+                    <h4 class="text-lg font-bold mb-2 text-blue-400">CARDBOARD BOX</h4>
+                    <div class="mb-4">
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1">Condition: Perfect</p>
+                    </div>
+                    <p class="text-sm mb-3">The ultimate stealth tool. Enemies never suspect a box.</p>
+                    <button onclick="equipWeapon('box')" class="w-full bg-green-600 hover:bg-green-700 py-2 rounded text-sm">EQUIP</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intel Section -->
+        <section id="intel" class="hidden mb-12">
+            <h3 class="text-3xl font-bold mb-6 terminal-text">INTELLIGENCE REPORTS</h3>
+            <div class="space-y-4">
+                <div class="bg-red-900 bg-opacity-30 border-l-4 border-red-500 p-4 rounded">
+                    <h4 class="font-bold text-red-400 mb-2">⚠️ THREAT LEVEL: HIGH</h4>
+                    <p>Metal Gear prototype detected in Sector 7. Extreme caution advised.</p>
+                </div>
+                <div class="bg-yellow-900 bg-opacity-30 border-l-4 border-yellow-500 p-4 rounded">
+                    <h4 class="font-bold text-yellow-400 mb-2">📡 SURVEILLANCE UPDATE</h4>
+                    <p>Enemy patrol patterns updated. New route data available in tactical map.</p>
+                </div>
+                <div class="bg-blue-900 bg-opacity-30 border-l-4 border-blue-500 p-4 rounded">
+                    <h4 class="font-bold text-blue-400 mb-2">🔐 SECURITY CODES</h4>
+                    <p>Access codes intercepted: Door A1 - 1234, Door B2 - 5678</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status Display -->
+        <div id="statusDisplay" class="fixed bottom-4 right-4 bg-black bg-opacity-80 p-4 rounded border border-green-400 hidden">
+            <p id="statusText" class="terminal-text text-sm"></p>
+        </div>
+    </main>
+
+    <script>
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = ['missions', 'codec', 'weapons', 'intel'];
+            sections.forEach(section => {
+                document.getElementById(section).classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            document.getElementById('hero').classList.add('hidden');
+            
+            showStatus(`${sectionName.toUpperCase()} accessed`);
+        }
+
+        function startMission() {
+            showStatus('Mission initiated. Good luck, Snake.');
+            setTimeout(() => {
+                showSection('missions');
+            }, 1000);
+        }
+
+        function showBriefing() {
+            showStatus('Accessing mission briefing...');
+            setTimeout(() => {
+                showSection('intel');
+            }, 1000);
+        }
+
+        function selectMission(missionType) {
+            const missions = {
+                shadow: 'Shadow Moses mission selected. Preparing infiltration gear...',
+                tanker: 'Tanker mission selected. Diving equipment ready...'
+            };
+            showStatus(missions[missionType]);
+        }
+
+        function codecReply(replyType) {
+            const codecMessage = document.getElementById('codecMessage');
+            const replies = {
+                roger: 'Snake: Roger that, Colonel. Moving to objective.',
+                question: 'Snake: What can you tell me about the enemy forces?',
+                end: 'Colonel: Stay safe out there, Snake. Campbell out.'
+            };
+            
+            codecMessage.innerHTML = `<p class="terminal-text">${replies[replyType]}</p>`;
+            
+            if (replyType === 'question') {
+                setTimeout(() => {
+                    codecMessage.innerHTML = '<p class="terminal-text">Colonel: Intelligence suggests heavy guard presence. Use stealth to avoid detection.</p>';
+                }, 2000);
+            }
+        }
+
+        function equipWeapon(weaponType) {
+            const weapons = {
+                socom: 'SOCOM pistol equipped. Suppressor attached.',
+                stun: 'Stun grenade selected. Handle with care.',
+                box: 'Cardboard box equipped. You are now invisible to enemies.'
+            };
+            showStatus(weapons[weaponType]);
+        }
+
+        function showStatus(message) {
+            const statusDisplay = document.getElementById('statusDisplay');
+            const statusText = document.getElementById('statusText');
+            
+            statusText.textContent = message;
+            statusDisplay.classList.remove('hidden');
+            
+            setTimeout(() => {
+                statusDisplay.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Initialize with a welcome message
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showStatus('System online. Welcome, Snake.');
+            }, 1000);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a40effd331893b',t:'MTc1NzA1NzgxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
